@@ -1,0 +1,449 @@
+/* 
+ * ============================================
+ * STYLESHEET - CLAWS AND ASHES
+ * ============================================
+ * 
+ * Este arquivo contém todos os estilos CSS do jogo:
+ * - Reset e estilos globais
+ * - Estilos das telas (menu, ranking, nome)
+ * - Estilos do HUD (Heads-Up Display)
+ * - Estilos de botões e elementos interativos
+ * - Animações e transições
+ */
+
+/* Reset CSS - Remove margens e paddings padrão de todos os elementos */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+/* Estilos globais do corpo da página */
+body {
+font-family: 'Courier New', monospace;
+background: #1a1a2e;
+overflow: hidden;
+color: #fff;
+}
+
+/* 
+ * MENU PRINCIPAL
+ * Tela principal após inserir o nome.
+ * Layout centralizado com gradiente escuro.
+ */
+#menu-principal {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(180deg, #0f0f1e 0%, #2a1a2e 100%);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+z-index: 1000;
+}
+
+/* 
+ * TELA DE RANKING
+ * Primeira tela exibida ao abrir o jogo.
+ * Mostra o ranking de todos os jogadores.
+ */
+#tela-ranking {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(180deg, #0f0f1e 0%, #2a1a2e 100%);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+z-index: 2000;
+overflow-y: auto;
+padding: 20px;
+}
+
+/* Título do ranking com animação de pulso */
+#tela-ranking h1 {
+font-size: 3rem;
+color: #ffd700;
+text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+margin-bottom: 20px;
+animation: pulse 2s infinite;
+}
+
+/* Container do conteúdo do ranking */
+#ranking-content {
+background: rgba(0, 0, 0, 0.6);
+border-radius: 10px;
+border: 2px solid #ff6b6b;
+padding: 20px;
+}
+
+/* Item individual do ranking */
+.ranking-item {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 15px 20px;
+margin: 10px 0;
+background: rgba(255, 107, 107, 0.1);
+border-radius: 8px;
+border-left: 4px solid #ff6b6b;
+transition: all 0.3s;
+}
+
+.ranking-item:hover {
+background: rgba(255, 107, 107, 0.2);
+transform: translateX(5px);
+}
+
+/* Estilos especiais para os top 3 colocados */
+.ranking-item.rank-1 {
+border-left-color: #ffd700;
+background: rgba(255, 215, 0, 0.15);
+}
+
+.ranking-item.rank-2 {
+border-left-color: #c0c0c0;
+background: rgba(192, 192, 192, 0.15);
+}
+
+.ranking-item.rank-3 {
+border-left-color: #cd7f32;
+background: rgba(205, 127, 50, 0.15);
+}
+
+/* Posição no ranking */
+.ranking-pos {
+font-size: 2rem;
+font-weight: bold;
+color: #ff6b6b;
+min-width: 60px;
+text-align: center;
+}
+
+.ranking-pos.rank-1 {
+color: #ffd700;
+}
+
+.ranking-pos.rank-2 {
+color: #c0c0c0;
+}
+
+.ranking-pos.rank-3 {
+color: #cd7f32;
+}
+
+/* Informações do jogador no ranking */
+.ranking-info {
+flex: 1;
+margin-left: 20px;
+}
+
+.ranking-nome {
+font-size: 1.5rem;
+font-weight: bold;
+color: #fff;
+margin-bottom: 5px;
+}
+
+.ranking-detalhes {
+display: flex;
+gap: 20px;
+font-size: 1rem;
+color: #ccc;
+}
+
+.ranking-detalhes span {
+display: flex;
+align-items: center;
+gap: 5px;
+}
+
+.ranking-stats {
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+gap: 5px;
+}
+
+.ranking-pontos {
+font-size: 1.8rem;
+font-weight: bold;
+color: #ffd700;
+}
+
+.ranking-nivel {
+font-size: 1.2rem;
+color: #4caf50;
+}
+
+.ranking-moedas {
+font-size: 1rem;
+color: #ffd700;
+}
+
+.ranking-vazio {
+text-align: center;
+padding: 40px;
+color: #888;
+font-size: 1.5rem;
+}
+
+/* 
+ * TELA DE NOME
+ * Tela onde o jogador insere seu nome.
+ */
+#tela-nome {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(180deg, #0f0f1e 0%, #2a1a2e 100%);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+z-index: 2000;
+}
+
+/* Título do menu principal com animação */
+#menu-principal h1 {
+font-size: 4rem;
+color: #ff6b6b;
+text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+margin-bottom: 50px;
+animation: pulse 2s infinite;
+}
+
+/* Animação de pulso para títulos */
+@keyframes pulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.05); }
+}
+
+/* 
+ * BOTÕES DO MENU
+ * Estilos padrão para todos os botões do jogo.
+ */
+.menu-btn {
+padding: 15px 40px;
+font-size: 1.5rem;
+background: #ff6b6b;
+border: none;
+color: white;
+cursor: pointer;
+margin: 10px;
+border-radius: 5px;
+transition: all 0.3s;
+font-family: 'Courier New', monospace;
+}
+
+.menu-btn:hover {
+background: #ff5252;
+transform: scale(1.1);
+box-shadow: 0 0 30px rgba(255, 107, 107, 0.7);
+}
+
+/* 
+ * CANVAS DO JOGO
+ * Área de renderização principal do jogo.
+ */
+#game-canvas {
+display: none;
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+border: 3px solid #ff6b6b;
+background: #000;
+}
+
+/* 
+ * HUD (HEADS-UP DISPLAY)
+ * Interface sobreposta durante o jogo mostrando informações importantes.
+ */
+#hud {
+display: none;
+position: fixed;
+top: 20px;
+left: 20px;
+background: rgba(0, 0, 0, 0.7);
+padding: 15px;
+border-radius: 10px;
+z-index: 100;
+}
+
+.hud-item {
+margin: 5px 0;
+font-size: 1.2rem;
+}
+
+/* Barra de vida do jogador */
+#health-bar {
+width: 200px;
+height: 20px;
+background: #333;
+border: 2px solid #fff;
+border-radius: 5px;
+overflow: hidden;
+}
+
+#health-fill {
+height: 100%;
+background: linear-gradient(90deg, #ff6b6b, #ff5252);
+transition: width 0.3s;
+}
+
+/* 
+ * MENU DE PAUSA
+ * Exibido quando o jogador pausa o jogo.
+ */
+#menu-pausa {
+display: none;
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+background: rgba(0, 0, 0, 0.95);
+padding: 40px;
+border-radius: 10px;
+z-index: 200;
+text-align: center;
+}
+
+/* Tela de controles (não implementada completamente) */
+#tela-controles {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(180deg, #0f0f1e 0%, #2a1a2e 100%);
+z-index: 1500;
+overflow-y: auto;
+padding: 40px;
+}
+
+#tela-controles h2 {
+font-size: 3rem;
+color: #ff6b6b;
+text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+text-align: center;
+margin-bottom: 30px;
+}
+
+.controles-content {
+max-width: 800px;
+margin: 0 auto;
+background: rgba(0, 0, 0, 0.5);
+padding: 30px;
+border-radius: 10px;
+margin-bottom: 30px;
+}
+
+.controle-item {
+font-size: 1.5rem;
+margin: 20px 0;
+padding: 15px;
+background: rgba(255, 107, 107, 0.1);
+border-left: 4px solid #ff6b6b;
+border-radius: 5px;
+}
+
+.controle-item strong {
+color: #ff6b6b;
+}
+
+.controle-section {
+margin: 30px 0;
+padding: 20px;
+background: rgba(255, 255, 255, 0.05);
+border-radius: 5px;
+}
+
+.controle-section h3 {
+color: #ff6b6b;
+font-size: 1.8rem;
+margin-bottom: 10px;
+}
+
+.controle-section p {
+font-size: 1.2rem;
+line-height: 1.6;
+}
+
+/* 
+ * MENSAGEM TEMPORÁRIA
+ * Área para exibir mensagens durante o jogo.
+ */
+.mensagem {
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+background: rgba(0, 0, 0, 0.9);
+padding: 20px 40px;
+border-radius: 10px;
+z-index: 999;
+display: none;
+}
+
+/* 
+ * CONTROLES INFO
+ * Mostra uma pequena legenda dos controles durante o jogo.
+ */
+.controls-info {
+position: fixed;
+bottom: 20px;
+left: 20px;
+background: rgba(0, 0, 0, 0.7);
+padding: 15px;
+border-radius: 10px;
+display: none;
+}
+
+.info-jogador {
+margin: 30px 0;
+padding: 20px;
+background: rgba(0, 0, 0, 0.7);
+border-radius: 10px;
+border: 2px solid rgba(255, 107, 107, 0.3);
+}
+
+/* Informações do jogador na tela de controles */
+.info-item {
+font-size: 1.3rem;
+margin: 15px 0;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.info-item strong {
+color: #ff6b6b;
+}
+
+/* Barra de vida na tela de controles */
+.health-bar-controles {
+width: 200px;
+height: 20px;
+background: #333;
+border: 2px solid #fff;
+border-radius: 5px;
+overflow: hidden;
+margin-left: 10px;
+}
+
+.health-fill-controles {
+height: 100%;
+background: linear-gradient(90deg, #ff6b6b, #ff5252);
+transition: width 0.3s;
+width: 100%;
+}
